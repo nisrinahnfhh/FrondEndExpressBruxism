@@ -1,0 +1,37 @@
+<div class="space-y-6">
+    <div class="flex items-center gap-4">
+        <a href="/patients" class="p-2 hover:bg-mono-200 dark:hover:bg-mono-800 rounded-full transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        </a>
+        <h1 class="text-2xl font-semibold"><%= patient.name || 'Anonymous' %></h1>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="md:col-span-1 space-y-4">
+            <div class="p-6 bg-white dark:bg-mono-900 border border-mono-200 dark:border-mono-800 rounded-2xl shadow-sm">
+                <h3 class="text-sm font-bold text-mono-400 uppercase tracking-wider mb-4">Patient Info</h3>
+                <div class="space-y-3 text-sm">
+                    <p><span class="text-mono-500">Phone:</span> <%= patient.phone %></p>
+                    <p><span class="text-mono-500">Birth:</span> <%= patient.birth || '-' %></p>
+                    <p><span class="text-mono-500">Status:</span> <%= patient.isRegistered ? 'Registered' : 'Guest' %></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="md:col-span-2">
+            <div class="bg-white dark:bg-mono-900 border border-mono-200 dark:border-mono-800 rounded-2xl shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-mono-200 dark:border-mono-800">
+                    <h3 class="text-base font-semibold">Symptom Logs</h3>
+                </div>
+                <div class="divide-y divide-mono-100 dark:divide-mono-800">
+                    <% patient.symptomlogs.forEach(log => { %>
+                    <div class="p-6 hover:bg-mono-50 dark:hover:bg-mono-800/30 transition-colors">
+                        <p class="text-mono-900 dark:text-white font-medium italic">"<%= log.answer %>"</p>
+                        <p class="mt-2 text-xs text-mono-500"><%= new Date(log.createdAt).toLocaleString() %></p>
+                    </div>
+                    <% }) %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

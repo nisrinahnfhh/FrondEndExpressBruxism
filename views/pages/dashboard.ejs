@@ -1,0 +1,97 @@
+<div class="space-y-8">
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-3xl font-bold tracking-tight text-mono-900 dark:text-white">Dashboard</h1>
+            <p class="text-sm text-mono-500 mt-1">Welcome back, here is what's happening today.</p>
+        </div>
+        <div class="flex items-center gap-2 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 rounded-full">
+            <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span class="text-xs font-medium text-emerald-700 dark:text-emerald-400 font-mono">WS: Connected</span>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="group p-6 bg-white dark:bg-mono-900 border border-mono-200 dark:border-mono-800 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300">
+            <div class="flex items-center justify-between">
+                <div class="p-2 bg-mono-100 dark:bg-mono-800 rounded-lg group-hover:bg-mono-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-mono-900 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </div>
+                <span class="text-xs font-medium text-emerald-600">+4% inc</span>
+            </div>
+            <div class="mt-4">
+                <p class="text-sm font-medium text-mono-500 dark:text-mono-400">Total Patients</p>
+                <h3 class="text-3xl font-bold text-mono-900 dark:text-white tracking-tight"><%= stats.totalPatients %></h3>
+            </div>
+        </div>
+
+        <div class="group p-6 bg-white dark:bg-mono-900 border border-mono-200 dark:border-mono-800 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300">
+            <div class="flex items-center justify-between">
+                <div class="p-2 bg-mono-100 dark:bg-mono-800 rounded-lg group-hover:bg-mono-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-mono-900 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                </div>
+            </div>
+            <div class="mt-4">
+                <p class="text-sm font-medium text-mono-500 dark:text-mono-400">Active Questions</p>
+                <h3 class="text-3xl font-bold text-mono-900 dark:text-white tracking-tight"><%= stats.activeQuestions %></h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-mono-900 border border-mono-200 dark:border-mono-800 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-6 py-5 border-b border-mono-200 dark:border-mono-800 flex items-center justify-between">
+            <h3 class="text-lg font-bold text-mono-900 dark:text-white">Recent Patients</h3>
+            <button class="text-sm font-medium text-mono-600 hover:text-mono-900 dark:text-mono-400 dark:hover:text-white">View All</button>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="bg-mono-50/50 dark:bg-mono-800/50 text-[11px] uppercase tracking-wider text-mono-500 dark:text-mono-400">
+                        <th class="px-6 py-4 font-semibold">Patient Information</th>
+                        <th class="px-6 py-4 font-semibold">Status</th>
+                        <th class="px-6 py-4 font-semibold">Joined At</th>
+                        <th class="px-6 py-4 font-semibold text-right">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-mono-100 dark:divide-mono-800">
+                    <% patients.forEach(patient => { %>
+                    <tr class="group hover:bg-mono-50/50 dark:hover:bg-mono-800/30 transition-colors">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="h-9 w-9 rounded-full bg-mono-100 dark:bg-mono-800 flex items-center justify-center text-xs font-bold text-mono-700 dark:text-mono-300">
+                                    <%= (patient.name || 'U').charAt(0).toUpperCase() %>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-mono-900 dark:text-white"><%= patient.name || 'Unknown User' %></div>
+                                    <div class="text-xs text-mono-500"><%= patient.phone %></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <% if(patient.isRegistered) { %>
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-mono-900 text-white dark:bg-white dark:text-mono-900">
+                                    Registered
+                                </span>
+                            <% } else { %>
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-mono-100 text-mono-600 dark:bg-mono-800 dark:text-mono-400 border border-mono-200 dark:border-mono-700">
+                                    Guest
+                                </span>
+                            <% } %>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-mono-500 dark:text-mono-400">
+                            <%= new Date(patient.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button class="p-2 hover:bg-mono-100 dark:hover:bg-mono-800 rounded-lg transition-colors">
+                                <svg class="w-4 h-4 text-mono-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
